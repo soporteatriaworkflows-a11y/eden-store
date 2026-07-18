@@ -1,0 +1,3 @@
+# sharp compila binarios nativos para next/image.
+allowBuilds:
+  sharp: true

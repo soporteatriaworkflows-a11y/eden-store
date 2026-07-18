@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply bg-marfil font-sans text-tinta antialiased;
+  }
+
+  ::selection {
+    @apply bg-vino text-marfil;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-oro ring-offset-2 ring-offset-marfil;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* Botón primario: tinta sobre marfil. El oro se reserva como acento fino.
+     Radios: primarios 14px · secundarios/inputs 10–12px · tarjetas 18–20px. */
+  .btn-primary {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-[14px] bg-tinta px-7 py-3 text-sm font-semibold uppercase tracking-[0.18em] text-marfil transition-colors duration-editorial hover:bg-cacao disabled:cursor-not-allowed disabled:bg-humo disabled:text-cacao;
+  }
+
+  .btn-outline {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-tinta/30 px-7 py-3 text-sm font-semibold uppercase tracking-[0.18em] text-tinta transition-colors duration-editorial hover:border-tinta disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-on-dark {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-oro/70 px-7 py-3 text-sm font-semibold uppercase tracking-[0.18em] text-marfil transition-colors duration-editorial hover:bg-oro/10;
+  }
+
+  /* Etiqueta para todo dato PENDIENTE_DE_INVENTARIO visible en UI. */
+  .tag-pendiente {
+    @apply inline-flex items-center gap-1 rounded-[10px] border border-humo px-2 py-0.5 text-[11px] font-medium uppercase tracking-wider text-cacao;
+  }
+
+  .input-field {
+    @apply w-full rounded-[10px] border border-humo bg-white px-4 py-3 text-sm text-tinta placeholder:text-cacao/50 focus:border-cacao;
+  }
+
+  .field-label {
+    @apply mb-1.5 block text-xs font-semibold uppercase tracking-[0.14em] text-cacao;
+  }
+}
